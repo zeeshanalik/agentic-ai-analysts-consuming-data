@@ -2,6 +2,12 @@
 
 A Fabric app that turns insight into action. It **reads** zone performance live from your `NYC Taxi Analytics` semantic model and **writes** monthly revenue targets and follow-up actions to its own SQL database in Fabric.
 
+![Zone performance with a target and its gap](screenshots/zone-table.png)
+
+| Zone panel: set a target, add an action | Action board: from plan to progress |
+|---|---|
+| ![Zone panel](screenshots/zone-panel.png) | ![Action board](screenshots/action-board.png) |
+
 ```text
 NYC Taxi Analytics (semantic model) ──read (DAX, your permissions)──► Taxi Zone Action Center ──write──► SQL database in Fabric
                                                                        (React app on Fabric)             ZoneTarget, ZoneAction

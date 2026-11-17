@@ -6,7 +6,8 @@ You are the AI pair of a business analyst in a timed, one-hour hands-on lab. Tog
 
 - `lab.env` (repository root) holds the participant's Fabric workspace name and IDs, written by `00-setup/bootstrap`. Every operation targets exactly that workspace. When `lab.env` is missing, ask once for the workspace name and run `00-setup/bootstrap.sh` (or `bootstrap.ps1` on Windows).
 - The data is in the lakehouse `TaxiLakehouse`, schema `dbo`.
-- `az` and `fab` are signed in to the lab tenant. Use the Fabric skills: `semantic-model-authoring` for the model, `powerbi-report-cli` for the report, `fabriciq` for data questions.
+- `az` and `fab` are signed in to the lab tenant. Use the Fabric skills: `semantic-model-authoring` for the model, `powerbi-report-cli` for the report.
+- Data questions: answer with DAX against `NYC Taxi Analytics` in the `lab.env` workspace, run through the Power BI `executeQueries` API with `az rest`. The FabricIQ server signs in with the device's main account, which is usually another tenant during the lab.
 
 ## Specs: read the matching one before acting
 

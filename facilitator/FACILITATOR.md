@@ -57,7 +57,8 @@ Anyone more than one step behind runs the catch-up script for the step they miss
 |---|---|
 | The report build takes about 7 minutes | expected: it validates and screenshots its own work; overlap it with the app demo |
 | `powerbi-modeling-mcp` fails to start on macOS | harmless: the semantic-model skill falls back to editing TMDL and deploying through the REST API |
-| FabricIQ and SQL endpoint MCP servers ask for a browser sign-in | participants must pick their **lab** account |
+| FabricIQ ignores the lab account | the FabricIQ MCP server signs in silently with the device's main account (Enterprise SSO); `/mcp auth FabricIQ` re-authenticates without an account picker. The constitution therefore routes data questions to DAX through `az rest`, which uses the lab account |
+| A FabricIQ search returns artefacts from another tenant | same cause: compare the `DirectLink` host with the lab tenant |
 | npm refuses Rayfin 2.0 on Microsoft-managed devices (`min-release-age`) | the app's `.npmrc` allows the Rayfin packages; Rayfin 2.0.0 is older than 7 days from 19 November |
 | Rayfin CLI 2.0 supports Node.js 20, 22 and 24 | ask for Node.js 22 or 24 LTS in the pre-flight |
 | Old skill versions behave differently | the pre-flight warns when `fabric-skills` is older than the tested v0.3.22 |

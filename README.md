@@ -110,15 +110,21 @@ The script points the app at your semantic model, installs it, asks you to sign 
 2. Open a zone, **set a target** for October and **add an action** (for example "Add cabs at JFK, evening rush").
 3. Watch the **Gap** column and the **Action board** update, without reloading.
 
+![Taxi Zone Action Center](03-rayfin-app/screenshots/zone-table.png)
+
 > Stretch (at home): close the loop. The app's SQL database mirrors to OneLake, so you can add the `ZoneTarget` table to the semantic model and show Actual vs Target in the report.
 
 ## Challenge 4: Talk to your data
 
-**Ask GitHub Copilot** (it uses the `fabriciq` skill; the first time, sign in to the FabricIQ server with your lab account):
+**Ask GitHub Copilot.** The constitution tells Copilot to answer from your own model with DAX:
 
 ```text
-Which five pickup zones had the highest revenue per hour in September 2026, and how do they compare with the Manhattan average?
+Among pickup zones with at least 10,000 trips, which five had the highest revenue per hour in September 2026, and how do they compare with the Manhattan average?
 ```
+
+You should see Flushing Meadows-Corona Park ($166.69), LaGuardia Airport ($124.41), JFK Airport ($105.65), Battery Park City ($105.57) and Times Sq/Theatre District ($104.64), against a Manhattan average of $100.09. Curious why Flushing Meadows leads? Ask for its trips per day from 17 August to 20 September: the US Open tennis crowds jump out. That is an insight worth a target and an action in the app.
+
+> At home, with your own tenant, just ask your question: Copilot uses the `fabriciq` skill and the FabricIQ server. In the lab that server signs in with your device's main (company) account, so it cannot see your lab workspace.
 
 **Create your data agent**, a governed chat over your model that anyone in your organization can use:
 
@@ -143,6 +149,6 @@ When you are done: `./scripts/cleanup.sh` removes the lab items from your worksp
 | `You are not signed in to Fabric` | `fab auth login` with your lab account |
 | Copilot asks which workspace to use | check that `lab.env` exists (run the bootstrap) |
 | Copilot reports `powerbi-modeling-mcp` failed to start | harmless: the skill falls back to editing the model as code |
-| FabricIQ asks you to sign in | choose your lab account in the browser window |
+| FabricIQ cannot find your model | expected in the lab: it signs in with your device's main account. Copilot answers with DAX instead (see Challenge 4) |
 | A step fails twice | run the catch-up script for that challenge and continue |
 | `npm` refuses Rayfin packages younger than 7 days | the app's `.npmrc` already allows them; run the install from the app folder |
