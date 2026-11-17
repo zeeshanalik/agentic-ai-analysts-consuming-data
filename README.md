@@ -11,10 +11,10 @@ NYC TLC open data ──► TaxiLakehouse ──► NYC Taxi Analytics ──►
 
 | Challenge | You do | Time |
 |---|---|---|
-| 0. Bootstrap | one command loads the lakehouse | 3 min |
-| 1. Semantic model | two prompts, one paste in Fabric | 12 min |
-| 2. Report | one prompt | 8 min |
-| 3. Insight to action | deploy the app, set a target, log an action | 12 min |
+| 0. Bootstrap | one command loads the lakehouse | 2 min |
+| 1. Semantic model | two prompts, one paste in Fabric | 10 min |
+| 2. Report | one prompt; meanwhile start Challenge 3's deploy in a second terminal | 8 min |
+| 3. Insight to action | open the app, set a target, log an action | 8 min |
 | 4. Talk to your data | ask GitHub Copilot, create a data agent, try Microsoft 365 Copilot | 8 min |
 
 Every challenge has a catch-up script, so you can always continue with the next one.
@@ -90,7 +90,7 @@ Now make NYC Taxi Analytics AI-ready for Copilot and data agents. Consumption mo
 Build the NYC Taxi Operations report from the approved spec in 02-report/report-spec.md and publish it to my workspace.
 ```
 
-Copilot writes the report as code (PBIR), validates it, renders a screenshot to check its own work, and publishes it. It takes about seven minutes: watch the presenter's app demo meanwhile. Open the link Copilot gives you and click around: every visual filters the others.
+Copilot writes the report as code (PBIR), validates it, renders a screenshot to check its own work, and publishes it. It takes about eight minutes, so **start Challenge 3's deploy in a second terminal now** (`./03-rayfin-app/deploy.sh`): it only needs your semantic model. Then open the report link Copilot gives you and click around: every visual filters the others.
 
 > Stuck? `./scripts/catchup-report.sh` (or `.ps1`) publishes the reference report bound to your model.
 >
@@ -104,7 +104,7 @@ Power BI shows you which zones underperform. The **Taxi Zone Action Center** let
 ./03-rayfin-app/deploy.sh          # Windows: ./03-rayfin-app/deploy.ps1
 ```
 
-The script points the app at your semantic model, installs it, asks you to sign in to Rayfin once, and deploys it to your workspace. Then, in the app:
+The script points the app at your semantic model, installs it, asks you to sign in to Rayfin once, and deploys it to your workspace (about five minutes; the first install takes longer). If you started it during Challenge 2, it is probably done. Then, in the app:
 
 1. Pick **September 2026** and a borough.
 2. Open a zone, **set a target** for October and **add an action** (for example "Add cabs at JFK, evening rush").

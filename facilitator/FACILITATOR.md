@@ -24,16 +24,16 @@ One hour, hands-on, part of the Agentic Data Engineering Winter Bootcamp. Partic
 
 ## Run of show
 
-Agent times were measured on F64 in the test tenant; the F2 measurement is pending.
+Measured on F2 in the test tenant from a fresh clone (F64 timings were the same): bootstrap 2 minutes, semantic model 3.5 minutes, AI readiness 3.5 minutes, report 8 minutes, app deploy about 5 minutes plus sign-in, data question 1 minute, data agent 20 seconds, cleanup 25 seconds.
 
 | Time | Block | Participants | Presenter |
 |---|---|---|---|
 | 0:00 | Welcome, start the bootstrap | run `00-setup/bootstrap` (2 min, runs during the intro) | 10-minute intro: see talk track |
-| 0:10 | Challenge 1, semantic model | prompt 1 (about 3.5 min), prompt 2 (about 3.5 min), paste AI instructions | walk the room; show the model spec and constitution |
-| 0:22 | Challenge 2, report | prompt 3 (about 7 min) | **demo the Rayfin app** while reports build |
-| 0:32 | Challenge 3, Rayfin | run `03-rayfin-app/deploy`, set a target, log an action | show the generation prompt and the writeback rows in the SQL database |
-| 0:45 | Challenge 4, talk to your data | FabricIQ question, create the data agent, M365 Copilot if licensed | demo the data agent in Microsoft 365 Copilot |
-| 0:55 | Wrap-up | cleanup at home | key messages, links, survey |
+| 0:10 | Challenge 1, semantic model | prompt 1 (3.5 min), prompt 2 (3.5 min), paste AI instructions | walk the room; show the model spec and constitution |
+| 0:20 | Challenge 2, report | prompt 3 (8 min); **start `03-rayfin-app/deploy` in a second terminal** | demo the Rayfin app and its generation prompt while both run |
+| 0:30 | Challenge 3, Rayfin | open the app, set a target, log an action | show the writeback rows in the app's SQL database |
+| 0:40 | Challenge 4, talk to your data | data question, create the data agent, M365 Copilot if licensed | the US Open insight; demo the data agent in Microsoft 365 Copilot |
+| 0:52 | Wrap-up | cleanup at home | key messages, links, survey |
 
 Anyone more than one step behind runs the catch-up script for the step they missed and continues with the group.
 
@@ -66,7 +66,7 @@ Anyone more than one step behind runs the catch-up script for the step they miss
 
 ## AI credit use (measured)
 
-With the organisation-assigned model in the test tenant: Challenge 1 used about 75 AI credits (both prompts), Challenge 2 about 73. Budget about 160 credits per participant for the AI-driven steps, plus a margin for retries. The take-home planning flow (plan, then build) used about 160 credits on its own.
+With the organisation-assigned model in the test tenant: Challenge 1 used about 67 AI credits (both prompts), Challenge 2 about 66 to 73, the Challenge 4 data question about 10. Budget about 160 credits per participant, plus a margin for retries. The take-home planning flow (plan, then build) used about 160 credits on its own; generating the Rayfin app from scratch took about 25 minutes and 170 credits, which is why the lab ships it pre-built.
 
 ## Dry run checklist (27 November)
 
