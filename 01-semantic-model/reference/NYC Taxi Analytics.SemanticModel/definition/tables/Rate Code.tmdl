@@ -1,0 +1,24 @@
+/// One row per fare rate category.
+table 'Rate Code'
+
+	column 'Rate Code ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: rate_code_id
+
+	/// Fare category, such as standard metered rate, JFK flat fare or negotiated fare.
+	column 'Rate Code'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: rate_code
+
+	partition 'Rate Code' = entity
+		mode: directLake
+		source
+			entityName: dim_rate_code
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

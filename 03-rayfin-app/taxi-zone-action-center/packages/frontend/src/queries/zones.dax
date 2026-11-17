@@ -1,0 +1,20 @@
+EVALUATE
+TOPN(
+    50,
+    SUMMARIZECOLUMNS(
+        'Pickup Zone'[Zone],
+        'Pickup Zone'[Borough],
+        TREATAS({__MONTH__}, 'Date'[Year Month]),
+        __BOROUGH_FILTER__
+        "Trips", [Trips],
+        "Revenue", [Revenue],
+        "Avg Revenue per Trip", [Avg Revenue per Trip],
+        "Revenue per Hour", [Revenue per Hour],
+        "Tip %", [Tip %],
+        "App Booking %", [App Booking %]
+    ),
+    [Revenue], DESC,
+    'Pickup Zone'[Zone], ASC,
+    'Pickup Zone'[Borough], ASC
+)
+ORDER BY [Revenue] DESC

@@ -1,0 +1,51 @@
+/// One row per pickup taxi zone. Default for area, neighbourhood, location or zone questions; use Dropoff Zone only for destinations.
+table 'Pickup Zone'
+
+	column 'Zone ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	/// Borough where rides start. EWR and Unknown are TLC catch-all categories for outside-city or unknown locations; retain unless explicitly excluded.
+	column Borough
+		dataType: string
+		summarizeBy: none
+		sourceColumn: borough
+
+	/// Area, neighbourhood, location or pickup location where rides start. Default zone field unless a destination is requested.
+	column Zone
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: zone
+
+	/// TLC service-area classification for the pickup zone.
+	column 'Service Zone'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	/// Airport runs means true: pickups at JFK, LaGuardia or Newark. This flag does not identify airport dropoffs.
+	column 'Is Airport'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_airport
+
+	/// Drill from pickup borough to the taxi zone where the ride started.
+	hierarchy 'Pickup Geography'
+
+		level Borough
+			column: Borough
+
+		level Zone
+			column: Zone
+
+	partition 'Pickup Zone' = entity
+		mode: directLake
+		source
+			entityName: dim_zone
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

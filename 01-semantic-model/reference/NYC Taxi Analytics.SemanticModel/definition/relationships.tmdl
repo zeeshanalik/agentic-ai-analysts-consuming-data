@@ -1,0 +1,32 @@
+relationship 'Trip to Date'
+	fromColumn: Trip.'Pickup Date'
+	toColumn: Date.Date
+
+relationship 'Trip to Hour'
+	fromColumn: Trip.'Pickup Hour'
+	toColumn: Hour.Hour
+
+relationship 'Trip to Pickup Zone'
+	fromColumn: Trip.'Pickup Zone ID'
+	toColumn: 'Pickup Zone'.'Zone ID'
+
+relationship 'Trip to Dropoff Zone'
+	fromColumn: Trip.'Dropoff Zone ID'
+	toColumn: 'Dropoff Zone'.'Zone ID'
+
+relationship 'Trip to Vendor'
+	fromColumn: Trip.'Vendor ID'
+	toColumn: Vendor.'Vendor ID'
+
+relationship 'Trip to Payment Type'
+	fromColumn: Trip.'Payment Type ID'
+	toColumn: 'Payment Type'.'Payment Type ID'
+
+relationship 'Trip to Rate Code'
+	fromColumn: Trip.'Rate Code ID'
+	toColumn: 'Rate Code'.'Rate Code ID'
+
+relationship 'Trip to Booking Channel'
+	fromColumn: Trip.'Booking Channel Code'
+	toColumn: 'Booking Channel'.'Booking Channel Code'
+

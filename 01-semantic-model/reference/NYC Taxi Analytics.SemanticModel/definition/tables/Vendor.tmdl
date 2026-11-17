@@ -1,0 +1,24 @@
+/// One row per taxi technology vendor, not the booking platform.
+table Vendor
+
+	column 'Vendor ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	/// Technology provider recording the trip; distinct from the passenger booking app.
+	column 'Vendor Name'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	partition Vendor = entity
+		mode: directLake
+		source
+			entityName: dim_vendor
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

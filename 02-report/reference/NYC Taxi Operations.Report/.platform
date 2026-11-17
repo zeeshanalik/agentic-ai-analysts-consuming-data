@@ -1,0 +1,12 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata": {
+        "type": "Report",
+        "displayName": "NYC Taxi Operations",
+        "description": "NYC yellow cab operations for Q3 2026. Live connected to NYC Taxi Analytics."
+    },
+    "config": {
+        "version": "2.0",
+        "logicalId": "00000000-0000-0000-0000-000000000000"
+    }
+}

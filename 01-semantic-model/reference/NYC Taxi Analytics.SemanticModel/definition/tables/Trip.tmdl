@@ -1,0 +1,241 @@
+/// One row per cleaned NYC yellow taxi ride, 1 Jul-30 Sep 2026; about 94% of raw records retained. Use explicit measures for fleet operations, not raw Trip columns.
+table Trip
+
+	/// Count of completed rides, journeys or fares (when fares means a count), in the current filter context.
+	measure Trips = COUNTROWS('Trip')
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Completed trips divided by the calendar days in the current date context, including days with no trips.
+	measure 'Trips per Day' = DIVIDE([Trips], COUNTROWS('Date'))
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Completed trips starting at JFK, LaGuardia or Newark airport, respecting other pickup filters.
+	measure 'Airport Pickups' = CALCULATE([Trips], KEEPFILTERS('Pickup Zone'[Is Airport] = TRUE()))
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Total takings, sales, turnover or money in USD, including fare, fees, tolls and recorded tips. Default revenue metric; use Fare Revenue for meter or base fares.
+	measure Revenue = SUM('Trip'[Total Amount])
+		formatString: $#,0
+		displayFolder: Revenue
+
+	/// Meter revenue or base fare in USD, excluding fees, tolls and tips. Use Revenue for total takings.
+	measure 'Fare Revenue' = SUM('Trip'[Fare Amount])
+		formatString: $#,0
+		displayFolder: Revenue
+
+	/// Recorded card gratuities in USD. Cash tips are missing; app Flex Fare bookings rarely record tips.
+	measure Tips = SUM('Trip'[Tip Amount])
+		formatString: $#,0
+		displayFolder: Revenue
+
+	/// Tip rate or gratuity rate: recorded card tips / fare revenue across all payment methods. A lower bound: cash tips are missing and app bookings rarely record tips.
+	measure 'Tip %' = DIVIDE([Tips], [Fare Revenue])
+		formatString: 0.0%
+		displayFolder: Revenue
+
+	/// Average total recorded charges in USD per completed trip.
+	measure 'Avg Revenue per Trip' = DIVIDE([Revenue], [Trips])
+		formatString: $#,0.00
+		displayFolder: Revenue
+
+	/// Average fare in USD per completed trip, excluding fees, tolls and tips.
+	measure 'Avg Fare' = DIVIDE([Fare Revenue], [Trips])
+		formatString: $#,0.00
+		displayFolder: Revenue
+
+	/// Manhattan Central Business District (CBD) congestion charge or CBD fee in USD; not the separate Congestion Surcharge.
+	measure 'CBD Congestion Fees' = SUM('Trip'[CBD Congestion Fee])
+		formatString: $#,0
+		displayFolder: Revenue
+
+	/// Month-over-month revenue change versus the previous calendar month. July 2026 is blank because June is outside the data coverage.
+	measure 'Revenue MoM %' =
+			VAR _previousRevenue = CALCULATE([Revenue], DATEADD('Date'[Date], -1, MONTH))
+			RETURN
+			    DIVIDE([Revenue] - _previousRevenue, _previousRevenue)
+		formatString: 0.0%
+		displayFolder: Revenue
+
+	/// Average completed trip distance in miles.
+	measure 'Avg Trip Distance (mi)' = AVERAGE('Trip'[Trip Distance (mi)])
+		formatString: #,0.00
+		displayFolder: Efficiency
+
+	/// Average elapsed trip duration in minutes.
+	measure 'Avg Trip Duration (min)' = AVERAGE('Trip'[Trip Duration (min)])
+		formatString: #,0.0
+		displayFolder: Efficiency
+
+	/// Total recorded charges in USD divided by total trip miles, not an average of trip-level ratios.
+	measure 'Revenue per Mile' = DIVIDE([Revenue], SUM('Trip'[Trip Distance (mi)]))
+		formatString: $#,0.00
+		displayFolder: Efficiency
+
+	/// Driver productivity: revenue in USD / total occupied trip hours. Excludes idle time and costs; not driver earnings or profit.
+	measure 'Revenue per Hour' = DIVIDE([Revenue], DIVIDE(SUM('Trip'[Trip Duration (min)]), 60))
+		formatString: $#,0.00
+		displayFolder: Efficiency
+
+	/// Share of rides booked through Uber, Lyft or other apps (e-hail), using Booking Type = App booking. Not the share from any single app.
+	measure 'App Booking %' = DIVIDE(CALCULATE([Trips], KEEPFILTERS('Booking Channel'[Booking Type] = "App booking")), [Trips])
+		formatString: 0.0%
+		displayFolder: Channels
+
+	column 'Pickup Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: pickup_date
+
+	column 'Pickup Hour'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: pickup_hour
+
+	column 'Pickup Zone ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: pickup_zone_id
+
+	column 'Dropoff Zone ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: dropoff_zone_id
+
+	column 'Vendor ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column 'Payment Type ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: payment_type_id
+
+	column 'Rate Code ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: rate_code_id
+
+	column 'Booking Channel Code'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: booking_channel_code
+
+	column 'Passenger Count'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+	column 'Trip Distance (mi)'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: trip_distance_mi
+
+	column 'Trip Duration (min)'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: trip_duration_min
+
+	column 'Fare Amount'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: fare_amount
+
+	column Extra
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: extra
+
+	column 'MTA Tax'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: mta_tax
+
+	column 'Tip Amount'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: tip_amount
+
+	column 'Tolls Amount'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: tolls_amount
+
+	column 'Improvement Surcharge'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: improvement_surcharge
+
+	column 'Congestion Surcharge'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: congestion_surcharge
+
+	column 'Airport Fee'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: airport_fee
+
+	column 'CBD Congestion Fee'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: cbd_congestion_fee
+
+	column 'Total Amount'
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: total_amount
+
+	partition Trip = entity
+		mode: directLake
+		source
+			entityName: fact_trip
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

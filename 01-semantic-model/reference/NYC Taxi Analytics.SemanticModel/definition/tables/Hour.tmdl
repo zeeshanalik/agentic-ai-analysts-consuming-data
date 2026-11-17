@@ -1,0 +1,37 @@
+/// One row per pickup hour, with chronological day-part groupings.
+table Hour
+
+	column Hour
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hour
+
+	/// Pickup hour displayed on a 24-hour clock.
+	column 'Hour Label'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: Hour
+
+	/// Pickup period. Rush hour or peak means Morning rush or Evening rush; other values are Late night, Midday and Evening.
+	column 'Day Part'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_part
+		sortByColumn: 'Day Part Sort'
+
+	column 'Day Part Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_part_sort
+
+	partition Hour = entity
+		mode: directLake
+		source
+			entityName: dim_hour
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    TREATAS({__MONTH__}, 'Date'[Year Month]),
+    __BOROUGH_FILTER__
+    "Trips", [Trips],
+    "Revenue", [Revenue],
+    "Avg Revenue per Trip", [Avg Revenue per Trip],
+    "Tip %", [Tip %]
+)

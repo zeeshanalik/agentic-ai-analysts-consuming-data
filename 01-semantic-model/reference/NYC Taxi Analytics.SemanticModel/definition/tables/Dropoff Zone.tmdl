@@ -1,0 +1,51 @@
+/// One row per destination taxi zone. Use for drop-off area or destination questions; default unspecified location questions to Pickup Zone.
+table 'Dropoff Zone'
+
+	column 'Zone ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	/// Destination borough. EWR and Unknown are TLC catch-all categories for outside-city or unknown locations; retain unless explicitly excluded.
+	column Borough
+		dataType: string
+		summarizeBy: none
+		sourceColumn: borough
+
+	/// Destination or drop-off area where rides ended. Do not use for unspecified area or pickup-location questions.
+	column Zone
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: zone
+
+	/// TLC service-area classification for the dropoff zone.
+	column 'Service Zone'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	/// True for JFK Airport, LaGuardia Airport or Newark Airport dropoff zones.
+	column 'Is Airport'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_airport
+
+	/// Drill from destination borough to the taxi zone where the ride ended.
+	hierarchy 'Dropoff Geography'
+
+		level Borough
+			column: Borough
+
+		level Zone
+			column: Zone
+
+	partition 'Dropoff Zone' = entity
+		mode: directLake
+		source
+			entityName: dim_zone
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

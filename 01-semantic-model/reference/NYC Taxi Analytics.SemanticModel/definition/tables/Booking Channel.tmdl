@@ -1,0 +1,30 @@
+/// One row per booking source, grouping street hail separately from app bookings.
+table 'Booking Channel'
+
+	column 'Booking Channel Code'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: booking_channel_code
+
+	/// Booking platform: Street hail, Uber app, Lyft app or Other app. For Uber or Lyft rides, filter the specific platform here, not Vendor.
+	column 'Booking Channel'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: booking_channel
+
+	/// App rides or e-hail means App booking (Uber, Lyft, other apps). Hailed cab means Street hail. Use Booking Channel for an individual app.
+	column 'Booking Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: booking_type
+
+	partition 'Booking Channel' = entity
+		mode: directLake
+		source
+			entityName: dim_booking_channel
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

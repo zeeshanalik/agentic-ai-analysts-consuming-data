@@ -1,0 +1,16 @@
+# local artefacts
+_out/
+_brief/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.env
+.copilot-sim/
+lab.env
+# participant working copies created by the agent
+/01-semantic-model/*.SemanticModel/
+/02-report/*.Report/
+/02-report/*.SemanticModel/
+/02-report/*.pbip

@@ -1,0 +1,24 @@
+/// One row per recorded payment method.
+table 'Payment Type'
+
+	column 'Payment Type ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: payment_type_id
+
+	/// Recorded payment method, including card, cash and Flex Fare (app). Cash tips are missing and Flex Fare rarely records tips; use Booking Channel to identify apps.
+	column 'Payment Type'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	partition 'Payment Type' = entity
+		mode: directLake
+		source
+			entityName: dim_payment_type
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+

@@ -1,0 +1,124 @@
+/// Daily pickup calendar covering 1 Jul-30 Sep 2026. Use for demand trends, weekdays, weekends, holidays and month-over-month comparisons.
+table Date
+	dataCategory: Time
+
+	/// Calendar date when a trip started.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: date
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// Four-digit calendar year of pickup.
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Calendar quarter label, Q1 through Q4.
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_number
+
+	/// Full month name in calendar order.
+	column 'Month Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	/// Abbreviated month name in calendar order.
+	column 'Month Short'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: 'Month Number'
+
+	/// Calendar month in sortable YYYY-MM form.
+	column 'Year Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	/// International Organization for Standardization week number, with weeks beginning Monday.
+	column 'ISO Week'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	/// Calendar day number within the month.
+	column 'Day of Month'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column 'Day of Week Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_of_week_number
+
+	/// Full weekday name ordered Monday through Sunday.
+	column 'Day of Week Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: 'Day of Week Number'
+
+	/// Abbreviated weekday name ordered Monday through Sunday.
+	column 'Day of Week Short'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_of_week_short
+		sortByColumn: 'Day of Week Number'
+
+	/// True for Saturday or Sunday.
+	column 'Is Weekend'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	/// Named holiday in the lab calendar; blank for other days.
+	column 'Holiday Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	/// Drill from pickup year through quarter and month to calendar date.
+	hierarchy 'Pickup Calendar'
+
+		level Year
+			column: Year
+
+		level Quarter
+			column: Quarter
+
+		level Month
+			column: 'Year Month'
+
+		level Day
+			column: Date
+
+	partition Date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+
