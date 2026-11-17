@@ -50,6 +50,7 @@ Anyone more than one step behind runs the catch-up script for the step they miss
 - A demo workspace with every item finished: run the bootstrap, both catch-up scripts, `03-rayfin-app/deploy` and `create_data_agent.py`.
 - The data agent published to Microsoft 365 Copilot in a licensed tenant, with a tested question.
 - Browser tabs: the report, the app, the data agent, Microsoft 365 Copilot.
+- The participant handout, `handout/agentic-ai-for-analysts-handout.pdf`, to share before the session. It is printed from `README.md`, so after changing the README rebuild it with `uv run handout/build_handout.py` (needs Microsoft Edge or Google Chrome). Its QR code and links follow the git remote; pass `--repo-url URL` if participants get the lab files from another location.
 
 ## Known issues and fixes (found in testing)
 
@@ -75,3 +76,4 @@ With the organisation-assigned model in the test tenant: Challenge 1 used about 
 - [ ] Confirm tenant settings and licences in the bootcamp tenant (see the environment checklist).
 - [ ] Confirm the Microsoft 365 Copilot plan (licensed hands-on or demo only).
 - [ ] Assign a backup presenter and room moderators; share this guide.
+- [ ] Rebuild the handout PDF after the last README change and share it with participants.
