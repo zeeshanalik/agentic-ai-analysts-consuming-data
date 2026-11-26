@@ -71,7 +71,8 @@ The lesson behind mystery 1: a vague question ("which zone had the most unusual 
 ## Presenter preparation
 
 - Build the demo workspace with `./facilitator/setup-presenter.sh "<workspace>" <capacity>`: data, model, report, data agent, the Rayfin app and the Targets link to Power BI. Use F8 or larger while the room uses the app.
-- Share the app with the participants (see `03-rayfin-app/README.md`, "Share it with the room") and print the QR code the script writes to `_out/join-qr.png`.
+- Share the app with the participants (see `03-rayfin-app/README.md`, "Let the room join") and print the QR code the script writes to `_out/join-qr.png`.
+- Before each session, reset the app to its demo targets and actions: in `03-rayfin-app/taxi-zone-action-center`, run `node scripts/demo-data.mjs --reset`. This deletes what the room added last time and moves the demo cards back to Planned; add `--dry` to see the changes first.
 - Publish the data agent to Microsoft 365 Copilot in a licensed tenant and test a question.
 - Browser tabs: the report, the app (City tab), the Targets report page, the data agent, Microsoft 365 Copilot.
 - Keep the backup demo video at hand in case the network fails.

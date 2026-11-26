@@ -14,19 +14,21 @@ JOIN_PATH="${JOIN_PATH:-/join}"
 cd "$ROOT"
 mkdir -p _out
 
-echo "==> 1/6 Data"
+echo "==> 1/7 Data"
 ./00-setup/bootstrap.sh "$WS" "$CAP"
-echo "==> 2/6 Semantic model"
+echo "==> 2/7 Semantic model"
 ./scripts/catchup-semantic-model.sh
-echo "==> 3/6 Report"
+echo "==> 3/7 Report"
 ./scripts/catchup-report.sh
-echo "==> 4/6 Data agent"
+echo "==> 4/7 Data agent"
 python3 04-talk-to-your-data/create_data_agent.py
-echo "==> 5/6 Rayfin app (a browser window may open for the Rayfin sign-in)"
+echo "==> 5/7 Rayfin app (a browser window may open for the Rayfin sign-in)"
 ./03-rayfin-app/deploy.sh | tee _out/deploy-app.log
 URL=$(grep -oE 'Your app is live: https://[^ ]+' _out/deploy-app.log | awk '{print $NF}')
 [ -n "$URL" ] || { echo "Could not read the app link from the deployment; see _out/deploy-app.log"; exit 1; }
-echo "==> 6/6 Targets in Power BI"
+echo "==> 6/7 Demo targets and actions"
+(cd 03-rayfin-app/taxi-zone-action-center && node scripts/demo-data.mjs)
+echo "==> 7/7 Targets in Power BI"
 if [ -x 03-rayfin-app/close-the-loop/close-the-loop.sh ]; then
   ./03-rayfin-app/close-the-loop/close-the-loop.sh
 else
