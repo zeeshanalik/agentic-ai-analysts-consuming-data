@@ -57,10 +57,14 @@ The script creates the lakehouse **TaxiLakehouse**, imports and runs the noteboo
 Start GitHub Copilot in the repository folder:
 
 ```bash
-copilot
+copilot --allow-all
 ```
 
-The first time, Copilot asks whether you trust the folder: choose **2. Yes, and remember this folder**. It shows the lab's welcome message and loads the Fabric skills. When Copilot asks to run a command, choose **Yes, and don't ask again** for it in this folder.
+The first time, Copilot asks whether you trust the folder: choose **2. Yes, and remember this folder**. It shows the lab's welcome message and loads the Fabric skills.
+
+> **Why `--allow-all`?** Building the model, the AI readiness and the report takes Copilot about 40 commands (`az`, `fab`, the report CLI) on your laptop, and approving each one takes longer than the build. In this lab that is safe: you use a lab account, a lab workspace and specs you approved. At work, start Copilot without it and review what it asks to run. Forgot it? Type `/allow-all`.
+
+Type `/new` before each prompt in this lab: every step then starts with a fresh conversation. The specs carry everything Copilot needs, so the result is the same and it uses fewer AI credits.
 
 Copilot also reads `.github/copilot-instructions.md`, the lab's "constitution", and the specs it points to. That is why every prompt in this lab is one sentence: the specs carry the details, so everyone gets the same result.
 
@@ -162,7 +166,8 @@ When you are done: `./scripts/cleanup.sh` removes the lab items from your worksp
 | Symptom | Fix |
 |---|---|
 | `You are not signed in to Fabric` | `fab auth login` with your lab account |
-| Copilot doesn't use the Fabric skills | start `copilot` in the lab folder and choose **Yes, and remember this folder**; `./00-setup/preflight.sh` checks it |
+| Copilot doesn't use the Fabric skills | start `copilot --allow-all` in the lab folder and choose **Yes, and remember this folder**; `./00-setup/preflight.sh` checks it |
+| Copilot asks before every command | type `/allow-all` (see Challenge 1) |
 | Copilot asks which workspace to use | check that `lab.env` exists (run the bootstrap) |
 | A checkpoint row shows `FAIL` | ask Copilot to fix that row; if it fails twice, run the catch-up script for that challenge |
 | FabricIQ cannot find your model | expected in the lab: it signs in with your device's main account. Copilot answers with DAX instead (see Challenge 3) |
