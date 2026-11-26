@@ -1,0 +1,20 @@
+{
+  "companyAnnouncements": [
+    "Agentic AI for Analysts: you are in the lab folder. Copilot uses the tested Fabric skills here. Type the prompt from the handout."
+  ],
+  "askUser": false,
+  "disabledMcpServers": ["powerbi-modeling-mcp"],
+  "extraKnownMarketplaces": {
+    "fabric-lab": {
+      "source": { "source": "github", "repo": "microsoft/skills-for-fabric", "ref": "v0.3.23" }
+    }
+  },
+  "enabledPlugins": {
+    "fabric-skills@fabric-lab": true,
+    "powerbi-authoring@fabric-lab": true,
+    "fabric-skills@fabric-collection": false,
+    "powerbi-authoring@fabric-collection": false,
+    "fabric@powerbi-agentic-plugins": false,
+    "powerbi@powerbi-agentic-plugins": false
+  }
+}

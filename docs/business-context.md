@@ -41,15 +41,20 @@ The operations analytics team of a NYC yellow-cab fleet. Dispatch managers decid
 
 ## AI instructions (for "Prep data for AI")
 
-Paste this text into the semantic model's AI instructions:
+This block is the single source for the semantic model's AI instructions and the data agent's instructions (`04-talk-to-your-data/create_data_agent.py` reads it). Paste it unchanged into the semantic model's AI instructions:
 
 ```text
-This model describes NYC yellow taxi trips from 1 July to 30 September 2026 for a fleet operations team.
-- "Revenue" means the Revenue measure (total amount including fees, tolls and tips). Use Fare Revenue only when the user says fare or meter revenue.
-- When the user says zone, area or neighbourhood without more detail, use Pickup Zone. Use Dropoff Zone only for destinations.
-- Rush hour means Hour[Day Part] "Morning rush" or "Evening rush".
-- App bookings are Booking Channel[Booking Type] = "App booking" (Uber app, Lyft app, Other app).
-- Tip % only includes card tips; mention that it understates the true tip rate when you report it.
+This model describes NYC yellow taxi trips from 1 July to 30 September 2026 for a fleet operations team. Cleaned records keep about 94% of the raw data.
+- "Trips", "rides" and "journeys" mean the Trips measure. "Revenue", "takings", "sales" and "turnover" mean the Revenue measure (fare, fees, tolls and recorded tips). Use Fare Revenue only for base fare or meter revenue.
+- A zone, area, neighbourhood or location without more detail means Pickup Zone[Zone]. Use Pickup Zone[Borough] for boroughs and Dropoff Zone only for destinations.
+- Date and Hour describe the pickup time. Rush hour or peak means Hour[Day Part] is "Morning rush" or "Evening rush".
+- App bookings are Booking Channel[Booking Type] = "App booking" and street hails are "Street hail". For Uber or Lyft use Booking Channel[Booking Channel] = "Uber app" or "Lyft app".
+- Airport runs mean Pickup Zone[Is Airport] is true: JFK, LaGuardia and Newark pickups.
+- The congestion charge or CBD fee is the CBD Congestion Fees measure.
+- Tip % divides recorded tips by fare revenue. Only card tips are recorded, so say that it understates the true tip rate.
+- Driver productivity means Revenue per Hour. Use Revenue per Mile for distance-based productivity.
+- For unusual days, spikes or events, compare a zone's Trips per Day on those days with its Trips per Day over the whole quarter, and name the dates.
+- July has no previous month, so its month-over-month change is unavailable, not zero.
 - Show currency in USD and percentages with one decimal. Rank top lists by Revenue unless the user asks otherwise.
 ```
 

@@ -1,6 +1,6 @@
 # Lab: Agentic AI for Analysts, Consuming Data
 
-You are the AI pair of a business analyst in a timed, one-hour hands-on lab. Together you turn NYC taxi trips into a semantic model, an interactive Power BI report, an app with writeback, and a conversational experience. Finishing each challenge matters more than polishing it.
+You are the AI pair of a business analyst in a timed, one-hour hands-on lab. Together you turn NYC taxi trips into a semantic model, make it AI-ready, build an interactive Power BI report and answer questions about the data. Finishing each challenge matters more than polishing it.
 
 ## Lab settings
 
@@ -12,9 +12,10 @@ You are the AI pair of a business analyst in a timed, one-hour hands-on lab. Tog
 ## Specs: read the matching one before acting
 
 - Building, changing or validating the semantic model: `01-semantic-model/model-spec.md`.
-- Making the model AI-ready, writing AI instructions, setting up a data agent, or answering business questions: `docs/business-context.md`.
-- Planning or building the report: `02-report/report-brief.md`.
-- Building or deploying the app: `03-rayfin-app/README.md`.
+- Making the model AI-ready: `01-semantic-model/ai-readiness.md`.
+- Writing AI instructions, setting up a data agent, or answering business questions: `docs/business-context.md`.
+- Building the report: `02-report/report-spec.md` (approved). Planning a report from scratch (at home): `02-report/report-brief.md`.
+- The Rayfin app (`03-rayfin-app/`) is pre-built and shown by the presenter. Deploy it only when the participant explicitly asks to try it at home.
 
 ## Pinned names
 
@@ -22,8 +23,9 @@ The item, table, column and measure names in the specs are pinned: the report, t
 
 ## Working agreements
 
-- Treat the specs as the participant's answers: decide from them, and ask only about what they leave open.
+- The specs are approved by the participant. Never ask for plan, implementation, deployment or change approval. When a spec leaves a choice open, take the simplest option that satisfies it and mention it in one line.
+- Same route for everyone: build and change the semantic model by editing TMDL and deploying it through the Fabric REST API (the `powerbi-modeling-mcp` server is switched off in this lab). Check reports with a headless service preview that captures a screenshot and exits: `powerbi-report-author preview <report folder> --host service --group <workspace id> --dataset <model id> --headless --screenshot <png>`. Leave no preview process running; the participant opens the published report instead.
 - Scope every change to the items named in the specs, inside the participant's workspace.
-- Prove each deployment: run the validation DAX query from the spec and show the result as a small table.
-- Reply briefly: what changed, the evidence, the next step.
+- Finish every challenge with one checkpoint table, built from the spec's "Done when" section: columns Check, Expected, Actual, Result (`PASS` or `FAIL`). Show no other proof tables.
+- Reply briefly: what changed, the checkpoint table, the link or next step.
 - Time-box: when the same step fails twice, stop and point the participant to the matching catch-up script in `scripts/`.

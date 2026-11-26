@@ -107,3 +107,14 @@ ORDER BY [Revenue] DESC
 | EWR | 15 | $2,546 |
 
 Also check `EVALUATE ROW ( "Trips", [Trips], "Revenue", [Revenue], "Tip %", [Tip %], "App Booking %", [App Booking %] )` against the Expected column above.
+
+## Done when
+
+Report these checks in the checkpoint table (Check, Expected, Actual, Result):
+
+| Check | Expected |
+|---|---|
+| Semantic model in the `lab.env` workspace | `NYC Taxi Analytics`, Direct Lake on `TaxiLakehouse`, refreshed |
+| Structure | 9 tables, 8 relationships, 16 measures with the pinned names, formats and display folders |
+| Totals | Trips 10,146,220; Revenue $312,536,305; Tip % 13.0%; App Booking % 27.5% |
+| September, Manhattan | 3,196,961 trips and $89,001,169 (full borough table above) |

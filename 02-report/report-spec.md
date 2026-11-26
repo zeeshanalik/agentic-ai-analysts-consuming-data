@@ -1,6 +1,6 @@
 # NYC Taxi Operations: report spec
 
-Status: `approved`. The Overview page and its publication are approved for implementation. Zones remains deferred. This spec was produced with the `powerbi-report-cli` planning mode and approved by the lab author, so the build can start from it directly.
+Status: `approved`. The Overview page and its publication are approved for implementation. Zones remains deferred. This spec was produced with the `powerbi-report-cli` planning mode and approved by the lab author and the participant, so the build starts from it directly: do not ask for plan or implementation approval.
 
 ## Report identity
 
@@ -59,7 +59,7 @@ Check these at build time:
 | Dependency | Expectation |
 |---|---|
 | Report author CLI | `powerbi-report-author` 0.5.0 or later (`npm install -g @microsoft/powerbi-report-authoring-cli`) |
-| Preview host | Service preview on macOS and Linux; Desktop preview on Windows when Power BI Desktop and its bridge are installed |
+| Preview host | Service preview (`powerbi-report-author preview --host service`) on every operating system, also on Windows when Power BI Desktop is installed, so every participant gets the same flow |
 | Model | `NYC Taxi Analytics` deployed in the workspace and refreshed |
 | Publishing | Write permission on the workspace from `lab.env` |
 
@@ -67,7 +67,7 @@ Check these at build time:
 
 - Tone: Clean Executive Dashboard.
 - Signature: taxi-yellow data marks and KPI accents on white, with a large, readable weekday/hour heatmap.
-- Theme: Taxi Operations Light, adapted from the skill base theme.
+- Theme: the pinned file `02-report/theme/NYCTaxiOperations-7c3e91b2.json`. Copy it unchanged to `StaticResources/RegisteredResources/NYCTaxiOperations-7c3e91b2.json` and register that exact file name in `report.json` (`themeCollection.customTheme.name` and the `RegisteredResources` package item `name` and `path`, type `RegisteredResources`). Do not generate, adapt or rename a theme; set any remaining formatting per visual.
 - Palette: canvas `#F5F5F5`, panels `#FFFFFF`, primary text `#262626`, secondary text `#595959`, accent `#F7B500`, borders `#D9D9D9`.
 - Yellow is a graphical accent, not small text on white. Use dark text on yellow selections; never white text on yellow.
 - Typography: Segoe UI display and body, tabular numbers where supported. FHD targets: page title 32 px, subtitle/body/axes 18 px minimum, KPI values 40 px, KPI labels 20 px. Review legibility at laptop fit-to-page scale.
@@ -344,18 +344,18 @@ Design Brief:
     alt_text_strategy: Describe each chart's measure, categories, time scope and selection behavior without inventing results.
     contrast_notes: Dark grey text on white or pale/yellow fills; no yellow text on white and no white text on yellow. Keep numeric values and labels visible so colour is supplementary.
   theme:
-    base: references/design/assets/base.json adapted
+    base: 02-report/theme/NYCTaxiOperations-7c3e91b2.json (pinned, register unchanged)
     user_overrides: Preserve taxi yellow, light surfaces, dark grey text, pinned names and exact Overview title/subtitle.
 ```
 
 ## Implementation and acceptance gates
 
-1. Begin only after explicit implementation approval. Stay within the resolved workspace and reuse the pinned model unchanged.
+1. Implementation approval is already given (see Status); begin immediately. Stay within the resolved workspace and reuse the pinned model unchanged.
 2. Read the report-authoring mode and validate supported visual types, roles, formatting and enums through CLI metadata. Design-contract kinds describe visual intent; do not assume they are literal PBIR schema tokens.
 3. Generate a thin live-connected report containing Overview only. Do not scaffold a local semantic model. Use the approved layout and read-only model binding.
 4. Validate PBIR, field bindings, model formats, sorting, Top N, conditional formatting, date scope and all cross-filter interactions. Check the 24-hour matrix at laptop scale.
-5. Run the existing model-spec September-by-borough validation query and overall KPI query against the bound model; show actual results as small tables, distinguishing expected from observed values. Do not rewrite measures to force expected totals.
-6. Use the available preview host for live-data screenshots of Overview (service preview on macOS, Desktop or service on Windows). Check that visuals render with data, no errors or blank baseline visuals, readable titles/labels, no overlaps, correct yellow contrast and functioning slicers. Filter combinations with genuinely no trips may legitimately show no data.
+5. Run the overall KPI query from the model spec against the bound model and use the observed values in the checkpoint table (see "Done when"). Do not rewrite measures to force expected totals.
+6. Take live-data screenshots of Overview with the service preview (`--host service`) on every operating system. Check that visuals render with data, no errors or blank baseline visuals, readable titles/labels, no overlaps, correct yellow contrast and functioning slicers. Filter combinations with genuinely no trips may legitimately show no data.
 7. When the approved implementation includes publication, switch to management mode, list reports by exact name, update in place if present, otherwise create once. Poll operations and verify report binding and workspace readback.
 8. Review a service screenshot of the published Overview before calling deployment complete. CLI host availability alone does not satisfy this gate.
 
@@ -373,3 +373,18 @@ Learned while building the reference report; apply them to avoid rework:
 - The model and data stay unchanged. Percentage cards keep the measures' filter-context semantics.
 - Cross-filter interactions are authored as `DataFilter`; screenshots prove rendering, not click-by-click interaction testing.
 - Time box: if the same implementation step fails twice, stop and point the participant to `scripts/catchup-report.sh` (or `.ps1`).
+
+## Done when
+
+Report these checks in the checkpoint table (Check, Expected, Actual, Result):
+
+| Check | Expected |
+|---|---|
+| Report in the `lab.env` workspace | `NYC Taxi Operations`, live-connected to `NYC Taxi Analytics` |
+| PBIR validation | `powerbi-report-author validate` succeeds with 0 errors |
+| Theme | `NYCTaxiOperations-7c3e91b2.json` registered as the custom theme |
+| Overview page | 14 visual containers, as listed in "Known-good layout refinements" |
+| KPI values (all data) | Trips 10,146,220; Revenue $312,536,305; Avg Revenue per Trip $30.80; Tip % 13.0%; App Booking % 27.5% |
+| Service preview screenshot | every visual renders with data, no error or blank visual |
+
+End with the report link: `https://app.powerbi.com/groups/<workspace id>/reports/<report id>`.

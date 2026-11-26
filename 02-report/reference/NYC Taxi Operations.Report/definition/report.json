@@ -11,7 +11,7 @@
             "type": "SharedResources"
         },
         "customTheme": {
-            "name": "TaxiOperationsLight-a921f5d0.json",
+            "name": "NYCTaxiOperations-7c3e91b2.json",
             "reportVersionAtImport": {
                 "visual": "2.11.0",
                 "report": "3.4.0",
@@ -37,8 +37,8 @@
             "type": "RegisteredResources",
             "items": [
                 {
-                    "name": "TaxiOperationsLight-a921f5d0.json",
-                    "path": "TaxiOperationsLight-a921f5d0.json",
+                    "name": "NYCTaxiOperations-7c3e91b2.json",
+                    "path": "NYCTaxiOperations-7c3e91b2.json",
                     "type": "CustomTheme"
                 }
             ]
