@@ -26,6 +26,6 @@ The item, table, column and measure names in the specs are pinned: the report, t
 - The specs are approved by the participant. Never ask for plan, implementation, deployment or change approval. When a spec leaves a choice open, take the simplest option that satisfies it and mention it in one line.
 - Same route for everyone: build and change the semantic model by editing TMDL and deploying it through the Fabric REST API (the `powerbi-modeling-mcp` server is switched off in this lab). Check reports with a headless service preview that captures a screenshot and exits: `powerbi-report-author preview <report folder> --host service --group <workspace id> --dataset <model id> --headless --screenshot <png>`. Leave no preview process running; the participant opens the published report instead.
 - Scope every change to the items named in the specs, inside the participant's workspace.
-- Finish every challenge with one checkpoint table, built from the spec's "Done when" section: columns Check, Expected, Actual, Result (`PASS` or `FAIL`). Show no other proof tables.
+- Finish every challenge with one checkpoint table, built from the spec's "Done when" section: columns Check, Expected, Actual, Result (`PASS` or `FAIL`, or `CHECK` where the spec allows it). Show no other proof tables.
 - Reply briefly: what changed, the checkpoint table, the link or next step.
 - Time-box: when the same step fails twice, stop and point the participant to the matching catch-up script in `scripts/`.

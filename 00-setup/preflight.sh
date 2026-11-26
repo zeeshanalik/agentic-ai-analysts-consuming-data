@@ -3,7 +3,6 @@
 # Usage: ./00-setup/preflight.sh      (read-only: it changes nothing)
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TESTED_SKILLS="0.3.22"   # skills-for-fabric version this lab was tested with
 fails=0
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$1"; }
 warn() { printf '  \033[33m!\033[0m %s\n      %s\n' "$1" "$2"; }
@@ -14,9 +13,8 @@ echo "Tools"
 if has copilot; then ok "GitHub Copilot CLI $(copilot --version 2>/dev/null | head -1)"; else bad "GitHub Copilot CLI missing" "npm install -g @github/copilot"; fi
 if has node; then
   major=$(node --version | sed -E 's/^v([0-9]+).*/\1/')
-  case "$major" in 22|24) ok "Node.js $(node --version)";;
-    *) warn "Node.js $(node --version) is not an LTS version Rayfin supports" "install Node.js 22 or 24 LTS";;
-  esac
+  if [ "$major" -ge 22 ]; then ok "Node.js $(node --version)"
+  else warn "Node.js $(node --version) is too old for the Copilot and report CLIs" "install Node.js 22 or 24 LTS"; fi
 else bad "Node.js missing" "install Node.js 22 or 24 LTS from https://nodejs.org"; fi
 if has python3 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then ok "Python $(python3 --version | cut -d' ' -f2)"; else bad "Python 3.10 or later missing" "install Python 3.12 or later"; fi
 if has az; then ok "Azure CLI"; else bad "Azure CLI missing" "https://aka.ms/installazurecli"; fi
@@ -34,20 +32,20 @@ if [ -n "$az_tenant" ] && [ -n "$fab_tenant" ] && [ "$az_tenant" != "$fab_tenant
   bad "az and fab use different tenants" "sign both in to the lab tenant: az login --tenant $fab_tenant"
 fi
 
-echo "Copilot skills"
-plugins=$(copilot plugin list 2>/dev/null || true)
-for p in "fabric-skills@fabric-collection" "powerbi-authoring@fabric-collection"; do
-  if grep -q "$p" <<<"$plugins"; then
-    v=$(grep -oE "$p \(v[0-9.]+\)" <<<"$plugins" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
-    ok "$p v$v"
-    if [ "$p" = "fabric-skills@fabric-collection" ] && [ "$(printf '%s\n' "$v" "$TESTED_SKILLS" | sort -V | head -1)" != "$TESTED_SKILLS" ]; then
-      warn "fabric-skills v$v is older than the tested v$TESTED_SKILLS" "in Copilot: /plugin update fabric-skills@fabric-collection"
-    fi
-  else bad "$p missing" "in Copilot: /plugin marketplace add microsoft/skills-for-fabric, then /plugin install $p"; fi
+echo "Copilot skills (installed by .github/copilot/settings.json for this folder only)"
+pinned=$(python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); print(s["extraKnownMarketplaces"]["fabric-lab"]["source"]["ref"].lstrip("v"))' "$ROOT/.github/copilot/settings.json" 2>/dev/null || echo "?")
+plugins=$(cd "$ROOT" && copilot plugin list 2>/dev/null || true)
+for p in "fabric-skills@fabric-lab" "powerbi-authoring@fabric-lab"; do
+  line=$(grep -F "$p" <<<"$plugins" || true)
+  v=$(grep -oE '\(v[0-9.]+\)' <<<"$line" | tr -d '(v)')
+  if [ -z "$line" ]; then
+    warn "$p not installed yet" "start copilot in this folder and choose \"Yes, and remember this folder\""
+  elif grep -q disabled <<<"$line"; then
+    warn "$p is installed, but this folder is not trusted yet" "start copilot in this folder and choose \"Yes, and remember this folder\""
+  elif [ "$v" != "$pinned" ]; then
+    warn "$p is v$v, the lab is tested with v$pinned" "copilot plugin uninstall $p, then start copilot in this folder again"
+  else ok "$p v$v"; fi
 done
-if grep -q "@powerbi-agentic-plugins" <<<"$plugins"; then
-  warn "the archived powerbi-agentic-plugins bundle is installed" "it duplicates skills-for-fabric; remove it: copilot plugin uninstall powerbi@powerbi-agentic-plugins"
-fi
 
 echo "Lab"
 if [ -f "$ROOT/lab.env" ]; then

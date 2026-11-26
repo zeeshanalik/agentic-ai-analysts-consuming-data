@@ -5,7 +5,6 @@
   ./00-setup/preflight.ps1
 #>
 $Root = Split-Path -Parent $PSScriptRoot
-$TestedSkills = [version]"0.3.22"   # skills-for-fabric version this lab was tested with
 $script:fails = 0
 function Ok($text) { Write-Host "  [ok] $text" -ForegroundColor Green }
 function Warn($text, $fix) { Write-Host "  [!]  $text" -ForegroundColor Yellow; Write-Host "       $fix" }
@@ -16,7 +15,7 @@ Write-Host "Tools"
 if (Has copilot) { Ok "GitHub Copilot CLI $((copilot --version 2>$null | Select-Object -First 1))" } else { Bad "GitHub Copilot CLI missing" "npm install -g @github/copilot" }
 if (Has node) {
   $major = [int]((node --version) -replace '^v(\d+).*', '$1')
-  if ($major -in 22, 24) { Ok "Node.js $(node --version)" } else { Warn "Node.js $(node --version) is not an LTS version Rayfin supports" "install Node.js 22 or 24 LTS" }
+  if ($major -ge 22) { Ok "Node.js $(node --version)" } else { Warn "Node.js $(node --version) is too old for the Copilot and report CLIs" "install Node.js 22 or 24 LTS" }
 } else { Bad "Node.js missing" "install Node.js 22 or 24 LTS from https://nodejs.org" }
 $py = if (Has python) { "python" } elseif (Has python3) { "python3" } else { $null }
 if ($py -and (& $py -c "import sys; print(sys.version_info >= (3, 10))") -eq "True") { Ok "Python $((& $py --version) -replace 'Python ', '')" } else { Bad "Python 3.10 or later missing" "install Python 3.12 or later" }
@@ -33,16 +32,19 @@ if ($azTenant) { Ok "az signed in (tenant $azTenant)" } else { Bad "az not signe
 if ($fabStatus -match "Logged In: True") { Ok "fab signed in as $fabUser" } else { Bad "fab not signed in" "fab auth login" }
 if ($azTenant -and $fabTenant -and ($azTenant -ne $fabTenant)) { Bad "az and fab use different tenants" "sign both in to the lab tenant: az login --tenant $fabTenant" }
 
-Write-Host "Copilot skills"
+Write-Host "Copilot skills (installed by .github/copilot/settings.json for this folder only)"
+$settings = Get-Content (Join-Path $Root ".github/copilot/settings.json") -Raw | ConvertFrom-Json
+$pinned = $settings.extraKnownMarketplaces.'fabric-lab'.source.ref.TrimStart('v')
+Push-Location $Root
 $plugins = ((copilot plugin list 2>$null) -join "`n")
-foreach ($p in "fabric-skills@fabric-collection", "powerbi-authoring@fabric-collection") {
-  if ($plugins -match [regex]::Escape($p) + ' \(v([0-9.]+)\)') {
-    $v = [version]$Matches[1]
-    Ok "$p v$v"
-    if ($p -like "fabric-skills*" -and $v -lt $TestedSkills) { Warn "fabric-skills v$v is older than the tested v$TestedSkills" "in Copilot: /plugin update fabric-skills@fabric-collection" }
-  } else { Bad "$p missing" "in Copilot: /plugin marketplace add microsoft/skills-for-fabric, then /plugin install $p" }
+Pop-Location
+foreach ($p in "fabric-skills@fabric-lab", "powerbi-authoring@fabric-lab") {
+  $line = ($plugins -split "`n" | Where-Object { $_ -like "*$p*" } | Select-Object -First 1)
+  if (-not $line) { Warn "$p not installed yet" "start copilot in this folder and choose 'Yes, and remember this folder'" }
+  elseif ($line -match 'disabled') { Warn "$p is installed, but this folder is not trusted yet" "start copilot in this folder and choose 'Yes, and remember this folder'" }
+  elseif ($line -match '\(v([0-9.]+)\)' -and $Matches[1] -ne $pinned) { Warn "$p is v$($Matches[1]), the lab is tested with v$pinned" "copilot plugin uninstall $p, then start copilot in this folder again" }
+  else { Ok "$p v$pinned" }
 }
-if ($plugins -match "@powerbi-agentic-plugins") { Warn "the archived powerbi-agentic-plugins bundle is installed" "it duplicates skills-for-fabric; remove it: copilot plugin uninstall powerbi@powerbi-agentic-plugins" }
 
 Write-Host "Lab"
 $labEnv = Join-Path $Root "lab.env"

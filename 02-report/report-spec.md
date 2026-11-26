@@ -385,6 +385,6 @@ Report these checks in the checkpoint table (Check, Expected, Actual, Result):
 | Theme | `NYCTaxiOperations-7c3e91b2.json` registered as the custom theme |
 | Overview page | 14 visual containers, as listed in "Known-good layout refinements" |
 | KPI values (all data) | Trips 10,146,220; Revenue $312,536,305; Avg Revenue per Trip $30.80; Tip % 13.0%; App Booking % 27.5% |
-| Service preview screenshot | every visual renders with data, no error or blank visual |
+| Service preview screenshot | every visual renders with data, no error or blank visual. If the preview times out twice, write `CHECK` in the Result column and ask the participant to open the report link and look |
 
 End with the report link: `https://app.powerbi.com/groups/<workspace id>/reports/<report id>`.
