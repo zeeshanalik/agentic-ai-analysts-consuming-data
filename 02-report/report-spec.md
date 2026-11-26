@@ -366,6 +366,7 @@ Learned while building the reference report; apply them to avoid rework:
 - Chart rows start at y=360 and y=672; lower panels extend to y=1048.
 - Matrix hourly headers use 10pt, values 11pt and row labels 14pt, so the complete 7 x 24 heatmap fits without scrollbars. Cells display thousands; tooltips keep full values. This is the deliberate dense-matrix exception to the 18px typography target.
 - Overview has 14 visual containers: title, navigation, three slicers, five KPI cards, line chart, channel bar chart, matrix and zone bar chart.
+- The service preview fits the page to its width, so in preview screenshots the page tabs hide roughly the bottom 90 px of the 1080 px page: the tenth zone bar and the heatmap's bottom edge. That is the preview window, not clipping; the published report shows the whole page. Do not move visuals to compensate.
 
 ## Approval boundary and caveats
 
