@@ -1,0 +1,34 @@
+	/// Sum of the monthly revenue targets saved in the Taxi Zone Action Center app, in USD.
+	measure 'Target Revenue' = SUM('Zone Target'[Target Revenue])
+		formatString: $#,0
+		displayFolder: Targets
+
+	/// Actual Revenue for the pickup zone and month of each target, added up over the targets in context. Blank for targets in a planning month without trips, such as 2026-10.
+	measure 'Revenue in Target Month' =
+			SUMX(
+			    SUMMARIZE('Zone Target', 'Zone Target'[Zone ID], 'Zone Target'[Month]),
+			    CALCULATE(
+			        [Revenue],
+			        TREATAS(VALUES('Zone Target'[Zone ID]), 'Pickup Zone'[Zone ID]),
+			        TREATAS(VALUES('Zone Target'[Month]), 'Date'[Year Month])
+			    )
+			)
+		formatString: $#,0
+		displayFolder: Targets
+
+	/// Revenue in Target Month minus Target Revenue, in USD, per target: negative means the zone is below its target. Blank for targets without trips yet (planning months).
+	measure 'Gap to Target' =
+			SUMX(
+			    SUMMARIZE('Zone Target', 'Zone Target'[Zone ID], 'Zone Target'[Month]),
+			    VAR _actual = [Revenue in Target Month]
+			    RETURN
+			        IF(NOT ISBLANK(_actual), _actual - [Target Revenue])
+			)
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Targets
+
+	/// Number of targets saved in the Taxi Zone Action Center app, one per pickup zone and month.
+	measure 'Targets Set' = COALESCE(COUNTROWS('Zone Target'), 0)
+		formatString: #,0
+		displayFolder: Targets
+

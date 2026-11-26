@@ -1,0 +1,83 @@
+/// Monthly revenue targets saved in the Taxi Zone Action Center app, one row per pickup zone and month, read live from the app's SQL database through the OneLake shortcut dbo.zone_target. Not related to the other tables: the Targets measures map Zone ID and Month to Pickup Zone and Date with TREATAS.
+table 'Zone Target'
+
+	column 'Target ID'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: id
+
+	column 'Target Key'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: target_key
+
+	column 'Zone ID'
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	/// Pickup zone the target is for, as saved in the app.
+	column Zone
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: zone
+
+	/// Borough of the target's pickup zone.
+	column Borough
+		dataType: string
+		summarizeBy: none
+		sourceColumn: borough
+
+	/// Target month as YYYY-MM, matching Date[Year Month]. 2026-10 is a planning month without trips yet.
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Revenue target for the zone and month in USD, as saved in the app. Use the Target Revenue measure to add targets up.
+	column 'Target Revenue'
+		dataType: decimal
+		formatString: $#,0
+		summarizeBy: none
+		sourceColumn: target_revenue
+
+	column Note
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: note
+
+	/// Signed-in app user who saved the target.
+	column 'Set By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: set_by
+
+	column 'Set By ID'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		summarizeBy: none
+		sourceColumn: set_by_id
+
+	/// When the target was last saved in the app (UTC).
+	column 'Set At'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		summarizeBy: none
+		sourceColumn: set_at
+
+	partition 'Zone Target' = entity
+		mode: directLake
+		source
+			entityName: zone_target
+			schemaName: dbo
+			expressionSource: 'DirectLake - NYC Taxi Analytics'
+
