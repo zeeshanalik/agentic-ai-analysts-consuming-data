@@ -100,7 +100,7 @@ While Copilot works (about 4 minutes), it reviews the model against AI-readiness
 Build the NYC Taxi Operations report from 02-report/report-spec.md and verify it.
 ```
 
-While Copilot works (about 8 minutes), it writes the report as code (PBIR) with the lab's theme, validates it, renders a screenshot to check its own work, and publishes it. Meanwhile, watch the app demo below and join in.
+While Copilot works (2 to 8 minutes, depending on the model), it writes the report as code (PBIR) with the lab's theme, validates it, renders a screenshot to check its own work, and publishes it. Meanwhile, watch the app demo below and join in.
 
 **Done when** the checkpoint table shows `PASS` on every row. Open the report link Copilot gives you and click around: every visual filters the others.
 
