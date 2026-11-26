@@ -1,0 +1,11 @@
+// "When demand happens": trips by weekday and hour for one zone and month.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Day of Week Number],
+    'Date'[Day of Week Short],
+    'Hour'[Hour],
+    TREATAS ( { __ZONE_ID__ }, 'Pickup Zone'[Zone ID] ),
+    TREATAS ( { __MONTH__ }, 'Date'[Year Month] ),
+    "Trips", [Trips]
+)
+ORDER BY 'Date'[Day of Week Number], 'Hour'[Hour]

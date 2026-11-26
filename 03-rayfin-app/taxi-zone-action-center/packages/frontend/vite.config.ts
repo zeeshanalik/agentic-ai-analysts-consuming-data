@@ -11,6 +11,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type PluginOption } from 'vite';
 import license from 'rollup-plugin-license';
 
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'path';
 
 const projectRoot = process.env.PROJECT_ROOT || import.meta.dirname;
@@ -48,6 +49,18 @@ const localNetworkAccessPlugin: PluginOption = {
   },
 };
 
+// Static hosting serves files, not client routes: give the participant page a real
+// `/join/` entry by copying the built index.html there.
+const joinRoutePlugin: PluginOption = {
+  name: 'join-route',
+  apply: 'build',
+  closeBundle() {
+    const dist = resolve(projectRoot, 'dist');
+    mkdirSync(resolve(dist, 'join'), { recursive: true });
+    copyFileSync(resolve(dist, 'index.html'), resolve(dist, 'join', 'index.html'));
+  },
+};
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -65,6 +78,7 @@ export default defineConfig({
     tailwindcss(),
     rayfinLocalDev({ autoLogin: true, sourceActivity: true }),
     localNetworkAccessPlugin,
+    joinRoutePlugin,
   ],
   resolve: {
     alias: {
@@ -76,6 +90,10 @@ export default defineConfig({
     dedupe: ['react', 'react-dom'],
   },
   build: {
+    // Protected hosting rejects file requests (401) once the app replaces its sign-in
+    // session, which it does inside external embedding hosts. Everything must load with
+    // the page: fonts are inlined here and views are imported statically, not lazily.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? true : undefined),
     commonjsOptions: {
       include: [/node_modules/],
     },

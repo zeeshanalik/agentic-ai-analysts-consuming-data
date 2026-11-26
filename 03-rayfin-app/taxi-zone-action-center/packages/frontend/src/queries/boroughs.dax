@@ -1,2 +1,0 @@
-EVALUATE VALUES('Pickup Zone'[Borough])
-ORDER BY 'Pickup Zone'[Borough]

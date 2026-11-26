@@ -10,6 +10,8 @@ import { createRoot } from 'react-dom/client';
 import { Root } from './Root';
 import { bootstrapAuth } from './services/rayfin-auth.service';
 
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/space-grotesk';
 import './global.css';
 
 const rayfinAuthService = await bootstrapAuth();

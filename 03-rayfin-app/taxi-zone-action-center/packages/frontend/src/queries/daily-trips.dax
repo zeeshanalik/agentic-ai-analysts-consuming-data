@@ -1,0 +1,7 @@
+// Trips per zone per day (about 22,000 rows), loaded once on the first time-lapse play.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Pickup Zone'[Zone ID],
+    'Date'[Date],
+    "Trips", [Trips]
+)

@@ -14,7 +14,9 @@ services:
     allowedRedirectUris:
       - http://localhost:5173
       - http://127.0.0.1:5173
-      - https://wild-trail-ac8c9f6747-swedencentral.webapp.fabricapps.net
+      - http://localhost:5174
+      - http://127.0.0.1:5174
+      - https://dry-dawn-26ef3f5961-swedencentral.webapp.fabricapps.net
   data:
     enabled: true
     path: packages/data
@@ -37,8 +39,8 @@ connectors:
   - name: taximodel
     type: fabric-semanticmodel
     config:
-      workspaceId: 5196bfde-8471-49e9-8ae9-1a911c2ef6de
-      itemId: 23438b10-4608-4818-9bda-d4388e96b981
+      workspaceId: a584a9f0-4119-43a3-9451-52072aaf9e2b
+      itemId: ba1c98e3-de03-4438-a6a6-75572f431d92
     auth:
       type: delegated
     version: "1"

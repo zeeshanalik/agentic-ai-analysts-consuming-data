@@ -47,3 +47,6 @@ rayfin.config.json
 *.sw?
 .schema/
 .rayfin-schema-query-*/
+
+# Probe results and deploy logs from development runs
+inspection/

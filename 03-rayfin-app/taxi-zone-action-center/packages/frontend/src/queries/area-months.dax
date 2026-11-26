@@ -1,0 +1,13 @@
+// Borough and city totals per month: KPI tiles, month-on-month chips and borough averages.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year Month],
+    ROLLUPADDISSUBTOTAL ( 'Pickup Zone'[Borough], "Is City Total" ),
+    "Trips", [Trips],
+    "Revenue", [Revenue],
+    "Avg Revenue per Trip", [Avg Revenue per Trip],
+    "Revenue per Hour", [Revenue per Hour],
+    "Tip %", [Tip %],
+    "App Booking %", [App Booking %]
+)
+ORDER BY 'Date'[Year Month], 'Pickup Zone'[Borough]

@@ -1,3 +1,0 @@
-EVALUATE
-SUMMARIZECOLUMNS('Date'[Year Month], "Trips", [Trips])
-ORDER BY 'Date'[Year Month]

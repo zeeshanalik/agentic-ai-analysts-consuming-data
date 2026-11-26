@@ -1,0 +1,16 @@
+// Every pickup zone, every model month: drives the map, the right rail, the zones table and the join page.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Pickup Zone'[Zone ID],
+    'Pickup Zone'[Zone],
+    'Pickup Zone'[Borough],
+    'Pickup Zone'[Is Airport],
+    'Date'[Year Month],
+    "Trips", [Trips],
+    "Revenue", [Revenue],
+    "Avg Revenue per Trip", [Avg Revenue per Trip],
+    "Revenue per Hour", [Revenue per Hour],
+    "Tip %", [Tip %],
+    "App Booking %", [App Booking %]
+)
+ORDER BY 'Pickup Zone'[Zone ID], 'Date'[Year Month]

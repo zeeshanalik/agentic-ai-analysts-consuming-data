@@ -67,7 +67,7 @@ function notRegistered(connection: string): string {
  * Throws for wiring, transport and auth failures. A query that reached Power BI
  * and failed there comes back as a result whose `status` is `error` instead.
  */
-async function executeSemanticModelQuery(
+export async function executeSemanticModelQuery(
   connection: string,
   query: string
 ): Promise<SemanticModelQueryResult> {

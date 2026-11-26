@@ -1,0 +1,8 @@
+// Daily trips for one zone, July to September: the zone panel sparkline.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Date],
+    TREATAS ( { __ZONE_ID__ }, 'Pickup Zone'[Zone ID] ),
+    "Trips", [Trips]
+)
+ORDER BY 'Date'[Date]

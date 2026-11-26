@@ -5,9 +5,11 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
+import { CarTaxiFront } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 import { useAuth } from '@/hooks/auth.context';
+import { isJoinRoute } from '@/lib/route';
 
 interface AuthGateProps {
   children: ReactNode;
@@ -28,8 +30,9 @@ export function AuthGate({ children }: AuthGateProps) {
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="text-sm text-muted-foreground">
-          Connecting to Fabric…
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="live-dot" aria-hidden="true" />
+          <span>Connecting to Fabric…</span>
         </div>
       </div>
     );
@@ -108,18 +111,19 @@ export function AuthGate({ children }: AuthGateProps) {
         <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 text-center shadow-lg">
           <div
             aria-hidden="true"
-            className="mx-auto mb-4 grid h-10 w-10 grid-cols-2 gap-0.5"
+            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"
           >
-            <span className="bg-primary" />
-            <span className="bg-primary/80" />
-            <span className="bg-primary/70" />
-            <span className="bg-primary/90" />
+            <CarTaxiFront className="h-6 w-6" />
           </div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
-            Fabric App
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-highlight">
+            Taxi Zone Action Center
           </p>
-          <h2 className="mb-2 text-xl font-semibold text-card-foreground">
-            {error ? "Couldn't sign you in automatically" : 'Welcome back'}
+          <h2 className="mb-2 font-heading text-xl font-semibold text-card-foreground">
+            {error
+              ? "Couldn't sign you in automatically"
+              : isJoinRoute()
+                ? 'Join the Action Center'
+                : 'Sign in to the Action Center'}
           </h2>
           {error ? (
             <p role="alert" className="mb-4 text-sm text-destructive">
@@ -127,7 +131,8 @@ export function AuthGate({ children }: AuthGateProps) {
             </p>
           ) : (
             <p className="mb-6 text-sm text-muted-foreground">
-              Sign in with your Microsoft account to open this Fabric app.
+              Sign in with your work account. Everything you add is saved
+              under your name.
             </p>
           )}
           <button
