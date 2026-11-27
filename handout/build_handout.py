@@ -10,7 +10,7 @@ README.md stays the single source of truth: edit it, then rebuild with
 
 An installed Microsoft Edge or Google Chrome prints the PDF in headless mode, so
 no LaTeX or browser download is needed. The QR code and links point to
---repo-url (default: the git remote "origin").
+--repo-url (default: the public lab repository, whichever clone builds it).
 """
 
 from __future__ import annotations
@@ -38,6 +38,8 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 DEFAULT_OUT = Path(__file__).resolve().parent / "agentic-ai-for-analysts-handout.pdf"
 DEFAULT_EVENT = "Agentic Data Engineering Winter Bootcamp"
+# Participants can open only the public copy; the private working repository stays private.
+PUBLIC_REPO_URL = "https://github.com/zeeshanalik/agentic-ai-analysts-consuming-data"
 ARROW = "──►"
 BROWSERS = [
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
@@ -106,16 +108,6 @@ def git(*args: str) -> str:
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return ""
-
-
-def default_repo_url() -> str:
-    remote = git("remote", "get-url", "origin")
-    match = re.match(
-        r"^(?:[a-z+]+://)?(?:[^@/]+@)?github\.com[:/](.+?)(?:\.git)?/?$", remote
-    )
-    if match:
-        return f"https://github.com/{match.group(1)}"
-    return remote.removesuffix(".git") if remote.startswith("https://") else ""
 
 
 def find_browser(explicit: str | None) -> str:
@@ -300,7 +292,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--repo-url",
-        help='lab files URL for the QR code and links (default: git remote "origin"; "" omits them)',
+        help='lab files URL for the QR code and links (default: the public lab repository; "" omits them)',
     )
     parser.add_argument(
         "--event", default=DEFAULT_EVENT, help="event name above the title"
@@ -309,9 +301,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="PDF to write")
     args = parser.parse_args()
 
-    repo_url = (
-        default_repo_url() if args.repo_url is None else args.repo_url.rstrip("/")
-    )
+    repo_url = PUBLIC_REPO_URL if args.repo_url is None else args.repo_url.rstrip("/")
     branch = git("rev-parse", "--abbrev-ref", "HEAD") or "main"
     document = build_html(
         README.read_text(encoding="utf-8"), args.event, repo_url, branch
