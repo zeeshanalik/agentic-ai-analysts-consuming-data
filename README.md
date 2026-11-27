@@ -1,6 +1,6 @@
 # Agentic AI for Analysts: Consuming Data
 
-**From data to insights, apps and action.** In this hands-on challenge you let AI build a semantic model, make it ready for AI and build an interactive Power BI report. Then you talk to your governed data in plain language and hunt for the stories hidden in it. Along the way, your presenter shows how the same model powers a Fabric app (Rayfin) that writes decisions back, and you join in from your own device.
+**From data to insights, apps and action.** In this one-hour hands-on challenge you let AI build a semantic model, make it ready for AI and build an interactive Power BI report. Then you talk to your governed data in plain language and hunt for the stories hidden in it. Along the way, your presenter shows how the same model powers a Fabric app (Rayfin) that writes decisions back, and you join in from your own device.
 
 You work with real **NYC yellow taxi trips (July to September 2026, about 10 million trips)** as an analyst for a taxi fleet's operations team.
 
@@ -9,12 +9,15 @@ NYC TLC open data ──► TaxiLakehouse ──► NYC Taxi Analytics ──►
   (bootstrap)          (star schema)     (semantic model, AI)    (report, AI)           (data agent)          (app demo, writeback)
 ```
 
-| Challenge | You do | Time |
+| Time | Part | You do |
 |---|---|---|
-| 0. Bootstrap | one command loads the lakehouse | 2 min |
-| 1. Semantic model | two prompts, one paste in Fabric | 10 min |
-| 2. Report | one prompt; watch and join the app demo while it builds | 10 min |
-| 3. Talk to your data | ask Copilot, create a data agent, solve the insight hunt | 15 min |
+| 0:00 | Welcome and Challenge 0: bootstrap (5 min) | start one command; it loads your lakehouse in about 2 minutes while your presenter shows where you'll end up |
+| 0:05 | Why agentic AI for analysts (5 min) | a short talk on how AI changes the analyst's job |
+| 0:10 | Challenge 1: semantic model (12 min) | two prompts, one paste in Fabric |
+| 0:22 | Challenge 2: report (10 min) | one prompt; while it builds, watch the app demo and join it from your own device |
+| 0:32 | From insight to action (3 min) | open your finished report; watch a target set in the app appear in Power BI |
+| 0:35 | Challenge 3: talk to your data (15 min) | ask Copilot, create a data agent, solve the insight hunt |
+| 0:50 | Wrap-up (10 min) | key takeaways and questions; catch up on anything you missed |
 
 Every challenge has a catch-up script, so you can always continue with the next one.
 
